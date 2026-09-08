@@ -139,7 +139,7 @@ class helper_plugin_csv extends Plugin
             $content = io_readFile($file);
         }
         // if not valid UTF-8 is given we assume ISO-8859-1
-        if (!Clean::isUtf8($content)) $content = utf8_encode($content);
+        if (!Clean::isUtf8($content)) return utf8_encode($content);
 
         return $content;
     }

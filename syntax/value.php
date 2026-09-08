@@ -1,5 +1,6 @@
 <?php
 
+use dokuwiki\Parsing\Handler;
 use dokuwiki\Extension\SyntaxPlugin;
 
 /**
@@ -40,7 +41,7 @@ class syntax_plugin_csv_value extends SyntaxPlugin
     }
 
     /** @inheritdoc */
-    public function handle($match, $state, $pos, Doku_Handler $handler)
+    public function handle($match, $state, $pos, Handler $handler)
     {
         $optstr = substr($match, 7, -1); // <csvval ... >
         $opt = helper_plugin_csv::parseOptions($optstr);
@@ -70,11 +71,7 @@ class syntax_plugin_csv_value extends SyntaxPlugin
             $this->rowcache[$cache] = helper_plugin_csv::prepareData($content, $opt);
         }
 
-        if (isset($this->rowcache[$cache][$r][$c])) {
-            return $this->rowcache[$cache][$r][$c];
-        } else {
-            return 'Failed to find requested value';
-        }
+        return $this->rowcache[$cache][$r][$c] ?? 'Failed to find requested value';
     }
 
     /** @inheritdoc */
